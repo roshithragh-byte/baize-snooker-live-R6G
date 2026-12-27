@@ -1,0 +1,40 @@
+=== PRODUCTION BUILD (npm run build) ===
+npm notice run snooker-live@1.0.0 build
+npm notice run npm run build:client && npm run build:server
+npm notice run snooker-live@1.0.0 build:client
+npm notice run tsc -b && vite build
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 2298 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   1.07 kB │ gzip:  0.55 kB
+dist/assets/index-DeNTNIPI.css   22.39 kB │ gzip:  4.99 kB
+dist/assets/index-B24w7Jat.js   299.48 kB │ gzip: 91.62 kB
+
+✓ built in 511ms
+npm notice run snooker-live@1.0.0 build:server
+npm notice run tsc -p tsconfig.server.json
+Exit code: 0
+
+=== DIST ARTIFACTS ===
+dist/:
+total 24K
+drwxr-xr-x 2 antigravity antigravity 4.0K Dec 27 15:59 assets
+-rw-r--r-- 1 antigravity antigravity  662 Dec 27 15:59 favicon.svg
+-rw-r--r-- 1 antigravity antigravity 5.0K Dec 27 15:59 icons.svg
+-rw-r--r-- 1 antigravity antigravity 1.1K Dec 27 15:59 index.html
+-rw-r--r-- 1 antigravity antigravity  400 Dec 27 15:59 manifest.webmanifest
+
+dist/assets/:
+total 320K
+-rw-r--r-- 1 antigravity antigravity 293K Dec 27 15:59 index-B24w7Jat.js
+-rw-r--r-- 1 antigravity antigravity  22K Dec 27 15:59 index-DeNTNIPI.css
+
+dist-server/:
+total 80K
+-rw-r--r-- 1 antigravity antigravity 2.7K Dec 27 15:59 frameParser.js
+-rw-r--r-- 1 antigravity antigravity 5.4K Dec 27 15:59 index.js
+-rw-r--r-- 1 antigravity antigravity  32K Dec 27 15:59 mockData.js
+-rw-r--r-- 1 antigravity antigravity  29K Dec 27 15:59 snookerClient.js
+-rw-r--r-- 1 antigravity antigravity   11 Dec 27 15:59 types.js

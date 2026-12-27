@@ -1,0 +1,26 @@
+=== AUTOMATED TESTS CHECK ===
+scripts: {
+  "dev": "concurrently -k -n server,client -c green,cyan \"tsx watch server/index.ts\" \"vite\"",
+  "dev:server": "tsx watch server/index.ts",
+  "dev:client": "vite",
+  "build": "npm run build:client && npm run build:server",
+  "build:client": "tsc -b && vite build",
+  "build:server": "tsc -p tsconfig.server.json",
+  "start": "node dist-server/index.js",
+  "typecheck": "tsc -b --noEmit && tsc -p tsconfig.server.json --noEmit",
+  "lint": "oxlint"
+}
+has test script: false
+Result: NOT TESTED — No automated unit/integration/e2e test script or test framework is configured in package.json.
+
+=== TYPESCRIPT CHECK (npm run typecheck) ===
+npm notice run snooker-live@1.0.0 typecheck
+npm notice run tsc -b --noEmit && tsc -p tsconfig.server.json --noEmit
+Exit code: 0
+
+=== LINT CHECK (npm run lint) ===
+npm notice run snooker-live@1.0.0 lint
+npm notice run oxlint
+Found 0 warnings and 0 errors.
+Finished in 93ms on 20 files with 116 rules using 4 threads.
+Exit code: 0
