@@ -23,6 +23,7 @@
 | [10-findings-register.md](10-findings-register.md) | All 25 unique findings (`P0`–`P4`) with reproduction & evidence |
 | [11-prioritised-remediation-roadmap.md](11-prioritised-remediation-roadmap.md) | Phased remediation plan with S/M/L complexity estimates & dependencies |
 | [12-test-matrix.md](12-test-matrix.md) | Consolidated Pass / Fail / Not Tested matrix |
+| [13-t06-rankings-mobile-evidence.md](13-t06-rankings-mobile-evidence.md) | T06 (`MOB-002`) rankings mobile remediation evidence pinned to `0eeac34` |
 
 ## Raw Evidence
 
