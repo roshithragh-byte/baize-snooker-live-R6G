@@ -1,0 +1,296 @@
+{
+  "overflow": [
+    {
+      "label": "320-scores",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320
+    },
+    {
+      "label": "320-upcoming",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320
+    },
+    {
+      "label": "320-results",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320
+    },
+    {
+      "label": "320-rankings",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320
+    },
+    {
+      "label": "320-tournaments",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320
+    },
+    {
+      "label": "320-following",
+      "ok": true,
+      "innerWidth": 320,
+      "scrollWidth": 320
+    },
+    {
+      "label": "360-scores",
+      "ok": true,
+      "innerWidth": 360,
+      "scrollWidth": 360
+    },
+    {
+      "label": "360-upcoming",
+      "ok": true,
+      "innerWidth": 360,
+      "scrollWidth": 360
+    },
+    {
+      "label": "360-results",
+      "ok": true,
+      "innerWidth": 360,
+      "scrollWidth": 360
+    },
+    {
+      "label": "360-rankings",
+      "ok": true,
+      "innerWidth": 360,
+      "scrollWidth": 360
+    },
+    {
+      "label": "360-tournaments",
+      "ok": true,
+      "innerWidth": 360,
+      "scrollWidth": 360
+    },
+    {
+      "label": "360-following",
+      "ok": true,
+      "innerWidth": 360,
+      "scrollWidth": 360
+    },
+    {
+      "label": "390-scores",
+      "ok": true,
+      "innerWidth": 390,
+      "scrollWidth": 390
+    },
+    {
+      "label": "390-upcoming",
+      "ok": true,
+      "innerWidth": 390,
+      "scrollWidth": 390
+    },
+    {
+      "label": "390-results",
+      "ok": true,
+      "innerWidth": 390,
+      "scrollWidth": 390
+    },
+    {
+      "label": "390-rankings",
+      "ok": true,
+      "innerWidth": 390,
+      "scrollWidth": 390
+    },
+    {
+      "label": "390-tournaments",
+      "ok": true,
+      "innerWidth": 390,
+      "scrollWidth": 390
+    },
+    {
+      "label": "390-following",
+      "ok": true,
+      "innerWidth": 390,
+      "scrollWidth": 390
+    },
+    {
+      "label": "390-drawer",
+      "ok": true,
+      "innerWidth": 390,
+      "scrollWidth": 390
+    },
+    {
+      "label": "430-scores",
+      "ok": true,
+      "innerWidth": 430,
+      "scrollWidth": 430
+    },
+    {
+      "label": "430-upcoming",
+      "ok": true,
+      "innerWidth": 430,
+      "scrollWidth": 430
+    },
+    {
+      "label": "430-results",
+      "ok": true,
+      "innerWidth": 430,
+      "scrollWidth": 430
+    },
+    {
+      "label": "430-rankings",
+      "ok": true,
+      "innerWidth": 430,
+      "scrollWidth": 430
+    },
+    {
+      "label": "430-tournaments",
+      "ok": true,
+      "innerWidth": 430,
+      "scrollWidth": 430
+    },
+    {
+      "label": "430-following",
+      "ok": true,
+      "innerWidth": 430,
+      "scrollWidth": 430
+    },
+    {
+      "label": "1440-scores",
+      "ok": true,
+      "innerWidth": 1440,
+      "scrollWidth": 1440
+    },
+    {
+      "label": "1440-drawer",
+      "ok": true,
+      "innerWidth": 1440,
+      "scrollWidth": 1440
+    }
+  ],
+  "dock_clearance": [
+    {
+      "label": "320-scores",
+      "hasDock": true,
+      "dockTop": 626,
+      "lastInteractiveBottom": 594,
+      "lastInteractiveText": "snooker.org",
+      "clearanceAboveDockPx": 32
+    },
+    {
+      "label": "320-rankings",
+      "hasDock": true,
+      "dockTop": 626,
+      "lastInteractiveBottom": 594,
+      "lastInteractiveText": "snooker.org",
+      "clearanceAboveDockPx": 32
+    },
+    {
+      "label": "360-scores",
+      "hasDock": true,
+      "dockTop": 726,
+      "lastInteractiveBottom": 694,
+      "lastInteractiveText": "snooker.org",
+      "clearanceAboveDockPx": 32
+    },
+    {
+      "label": "360-rankings",
+      "hasDock": true,
+      "dockTop": 726,
+      "lastInteractiveBottom": 694,
+      "lastInteractiveText": "snooker.org",
+      "clearanceAboveDockPx": 32
+    },
+    {
+      "label": "390-scores",
+      "hasDock": true,
+      "dockTop": 770,
+      "lastInteractiveBottom": 738,
+      "lastInteractiveText": "snooker.org",
+      "clearanceAboveDockPx": 32
+    },
+    {
+      "label": "390-rankings",
+      "hasDock": true,
+      "dockTop": 770,
+      "lastInteractiveBottom": 738,
+      "lastInteractiveText": "snooker.org",
+      "clearanceAboveDockPx": 32
+    },
+    {
+      "label": "430-scores",
+      "hasDock": true,
+      "dockTop": 726,
+      "lastInteractiveBottom": 694,
+      "lastInteractiveText": "snooker.org",
+      "clearanceAboveDockPx": 32
+    },
+    {
+      "label": "430-rankings",
+      "hasDock": true,
+      "dockTop": 726,
+      "lastInteractiveBottom": 694,
+      "lastInteractiveText": "snooker.org",
+      "clearanceAboveDockPx": 32
+    }
+  ],
+  "rankings_follow_header": [
+    {
+      "label": "320-rankings",
+      "text": "FOLLOW",
+      "clientW": 50,
+      "scrollW": 50,
+      "clipped": false
+    },
+    {
+      "label": "360-rankings",
+      "text": "FOLLOW",
+      "clientW": 50,
+      "scrollW": 50,
+      "clipped": false
+    },
+    {
+      "label": "390-rankings",
+      "text": "FOLLOW",
+      "clientW": 50,
+      "scrollW": 50,
+      "clipped": false
+    },
+    {
+      "label": "430-rankings",
+      "text": "FOLLOW",
+      "clientW": 50,
+      "scrollW": 50,
+      "clipped": false
+    }
+  ],
+  "functional": {
+    "follow_toggle": {
+      "changed": true,
+      "before": "star-btn ",
+      "after": "star-btn active"
+    },
+    "drawer": {
+      "opened": true,
+      "closed": true
+    },
+    "simulate_frame": {
+      "present": true,
+      "score_text_changed": true
+    },
+    "upcoming_remind": {
+      "worked": true
+    }
+  },
+  "console_errors": [],
+  "page_errors": [
+    "Unexpected token '<'",
+    "Unexpected token '<'",
+    "Unexpected token '<'",
+    "Unexpected token '<'",
+    "Unexpected token '<'"
+  ],
+  "failed_requests": [],
+  "snooker_org_requests": [],
+  "hero_img_loaded": {
+    "complete": true,
+    "naturalWidth": 1376,
+    "naturalHeight": 768,
+    "src": "/assets/hero-arena.jpg"
+  }
+}

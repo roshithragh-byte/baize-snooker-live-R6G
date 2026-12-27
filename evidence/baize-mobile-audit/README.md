@@ -26,6 +26,7 @@
 | [13-t06-rankings-mobile-evidence.md](13-t06-rankings-mobile-evidence.md) | T06 (`MOB-002`) rankings mobile remediation evidence pinned to `0eeac34` |
 | [14-t07-vercel-demo-deployment-evidence.md](14-t07-vercel-demo-deployment-evidence.md) | T07 Baize Demo Mode Vercel deployment evidence pinned to `6e0d3e3` |
 | [15-t08-vercel-web-analytics-evidence.md](15-t08-vercel-web-analytics-evidence.md) | T08 Vercel Web Analytics integration & deployment evidence pinned to `36e61e1` |
+| [16-t09-stitch-ui-modernization-evidence.md](16-t09-stitch-ui-modernization-evidence.md) | T09 Stitch UI Modernization evidence & before/after renders pinned to `c98dc08` |
 
 ## Raw Evidence
 
