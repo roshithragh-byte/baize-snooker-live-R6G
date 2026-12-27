@@ -53,6 +53,7 @@ export function MatchCard({
   }, 0)
 
   const hideScore = match.status === 0
+  const actionCue = match.status === 1 || match.status === 2 ? 'Details →' : match.status === 0 ? 'Preview →' : 'Stats →'
 
   return (
     <article
@@ -74,8 +75,8 @@ export function MatchCard({
           <span className="match-round-name">
             {showEventName ? `${match.eventShortName} · ${match.roundName}` : match.roundName}
           </span>
-          {match.bestOf && <span>BO{match.bestOf}</span>}
-          {match.tableNo && <span>Table {match.tableNo}</span>}
+          {match.bestOf && <span className="meta-chip">BO{match.bestOf}</span>}
+          {match.tableNo && <span className="meta-chip">Table {match.tableNo}</span>}
         </div>
 
         <span className={`status-badge ${statusClass}`}>
@@ -87,6 +88,7 @@ export function MatchCard({
       <div className="scoreboard">
         <div className={`player-row ${p1Won ? 'winner' : p1Leading ? 'leading' : ''}`}>
           <div className="player-info">
+            <span className="player-state-dot" aria-hidden="true" />
             <span className="player-flag" aria-hidden="true">
               {getCountryFlag(match.player1.nationality)}
             </span>
@@ -99,6 +101,7 @@ export function MatchCard({
 
         <div className={`player-row ${p2Won ? 'winner' : p2Leading ? 'leading' : ''}`}>
           <div className="player-info">
+            <span className="player-state-dot" aria-hidden="true" />
             <span className="player-flag" aria-hidden="true">
               {getCountryFlag(match.player2.nationality)}
             </span>
@@ -129,17 +132,20 @@ export function MatchCard({
           )}
         </div>
 
-        <button
-          type="button"
-          className={`star-btn ${isFavorited ? 'active' : ''}`}
-          aria-label={isFavorited ? 'Remove match from favorites' : 'Pin match to favorites'}
-          onClick={(e) => {
-            e.stopPropagation()
-            onToggleFavorite(match.key)
-          }}
-        >
-          <Star size={15} fill={isFavorited ? 'currentColor' : 'none'} />
-        </button>
+        <div className="foot-actions">
+          <span className="foot-cue" aria-hidden="true">{actionCue}</span>
+          <button
+            type="button"
+            className={`star-btn ${isFavorited ? 'active' : ''}`}
+            aria-label={isFavorited ? 'Remove match from favorites' : 'Pin match to favorites'}
+            onClick={(e) => {
+              e.stopPropagation()
+              onToggleFavorite(match.key)
+            }}
+          >
+            <Star size={15} fill={isFavorited ? 'currentColor' : 'none'} />
+          </button>
+        </div>
       </div>
     </article>
   )

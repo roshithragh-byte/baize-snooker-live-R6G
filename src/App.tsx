@@ -73,6 +73,12 @@ export default function App() {
     staleTime: 30 * 60_000,
   })
 
+  const eventsPreviewQuery = useQuery({
+    queryKey: ['events', tour],
+    queryFn: () => api.getEvents(tour),
+    staleTime: 10 * 60_000,
+  })
+
   const liveMatches = liveQuery.data?.data ?? []
   const upcomingMatches = upcomingQuery.data?.data ?? []
   const resultMatches = resultsQuery.data?.data ?? []
@@ -132,9 +138,6 @@ export default function App() {
 
   const handleTabChange = useCallback((tab: MainTab) => {
     setActiveTab(tab)
-    if (tab !== 'tournaments') {
-      // Keep event state only when navigating directly inside tournaments
-    }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [])
 
@@ -157,6 +160,7 @@ export default function App() {
         favCount={favBadgeCount}
         isRefreshing={isRefreshing}
         onRefresh={handleRefresh}
+        mode={mode}
       />
 
       <main className="app-main">
@@ -190,11 +194,11 @@ export default function App() {
                 disabled={isSimulating}
                 title="Advance ongoing demo matches by one frame to preview live score updates"
               >
-                <Zap size={13} />
+                <Zap size={13} aria-hidden="true" />
                 {isSimulating ? 'Updating…' : 'Simulate frame'}
               </button>
             ) : (
-              <span className="tabular" style={{ fontSize: 12, color: 'var(--text-muted)' }}>
+              <span className="tabular status-refresh-label">
                 Auto-refresh {liveCount > 0 ? '45s' : '5m'}
               </span>
             )}
@@ -204,11 +208,14 @@ export default function App() {
         {activeTab === 'live' && (
           <LiveView
             tour={tour}
+            mode={mode}
             subTab={liveSubTab}
             onSubTabChange={setLiveSubTab}
             liveMatches={liveMatches}
             upcomingMatches={upcomingMatches}
             resultMatches={resultMatches}
+            rankings={rankingsPreviewQuery.data?.data ?? []}
+            events={eventsPreviewQuery.data?.data ?? []}
             resultDays={resultDays}
             onResultDaysChange={setResultDays}
             isLoading={
@@ -229,6 +236,7 @@ export default function App() {
             onToggleFavoriteMatch={handleToggleFavoriteMatch}
             onSelectMatch={setSelectedMatch}
             onOpenEvent={handleOpenEvent}
+            onOpenRankings={() => handleTabChange('rankings')}
           />
         )}
 
@@ -245,6 +253,7 @@ export default function App() {
 
         {activeTab === 'rankings' && (
           <RankingsView
+            mode={mode}
             favoritePlayers={favoritePlayers}
             onToggleFavoritePlayer={handleToggleFavoritePlayer}
           />
@@ -267,14 +276,27 @@ export default function App() {
       <footer className="site-footer">
         <div className="footer-inner">
           <span>
-            <strong>Baize</strong> · Personal snooker scores &amp; live updates
+            <strong>Baize Snooker Live</strong> ·{' '}
+            {mode === 'demo'
+              ? 'All displayed scores, fixtures, and rankings are sample placeholder data.'
+              : 'Personal snooker scores & live updates.'}
           </span>
-          <span>
-            Data provided by{' '}
-            <a href="https://api.snooker.org/" target="_blank" rel="noreferrer">
-              snooker.org
-            </a>{' '}
-            (non-commercial use)
+          <span className="footer-links">
+            <button type="button" className="footer-link-btn" onClick={() => handleTabChange('live')}>
+              Match Centre
+            </button>
+            <button type="button" className="footer-link-btn" onClick={() => handleTabChange('rankings')}>
+              Rankings
+            </button>
+            <button type="button" className="footer-link-btn" onClick={() => handleTabChange('tournaments')}>
+              Tournaments
+            </button>
+            <span className="footer-attribution">
+              <a href="https://api.snooker.org/" target="_blank" rel="noreferrer">
+                snooker.org
+              </a>{' '}
+              (non-commercial use)
+            </span>
           </span>
         </div>
       </footer>
@@ -284,6 +306,7 @@ export default function App() {
       {selectedMatch && (
         <MatchDrawer
           match={selectedMatch}
+          mode={mode}
           onClose={() => setSelectedMatch(null)}
           onOpenEvent={handleOpenEvent}
           favoritePlayers={favoritePlayers}

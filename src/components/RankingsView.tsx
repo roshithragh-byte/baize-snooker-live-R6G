@@ -6,6 +6,7 @@ import type { RankingType } from '../types'
 import { formatMoney, getCountryFlag } from '../utils'
 
 interface RankingsViewProps {
+  mode?: 'live' | 'demo'
   favoritePlayers: number[]
   onToggleFavoritePlayer: (playerId: number) => void
 }
@@ -20,6 +21,7 @@ const RANKING_OPTIONS: Array<{ type: RankingType; label: string }> = [
 ]
 
 export function RankingsView({
+  mode = 'demo',
   favoritePlayers,
   onToggleFavoritePlayer,
 }: RankingsViewProps) {
@@ -54,7 +56,11 @@ export function RankingsView({
             {activeOption?.label || 'Rankings'}
           </h1>
           <p className="page-subtitle">
-            {season ? `${season}/${season + 1} official snooker.org standings and prize money` : 'Official standings and movement'}
+            {mode === 'demo'
+              ? `${season ? `${season}/${season + 1} ` : ''}sample placeholder standings (Demo Mode)`
+              : season
+              ? `${season}/${season + 1} official snooker.org standings and prize money`
+              : 'Official standings and movement'}
           </p>
         </div>
 

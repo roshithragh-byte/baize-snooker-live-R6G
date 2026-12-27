@@ -7,6 +7,7 @@ import { formatDateRange, formatTimeLocal, getCountryFlag, getStatusLabel } from
 
 interface MatchDrawerProps {
   match: NormalizedMatch
+  mode?: 'live' | 'demo'
   onClose: () => void
   onOpenEvent: (eventId: number) => void
   favoritePlayers: number[]
@@ -17,6 +18,7 @@ interface MatchDrawerProps {
 
 export function MatchDrawer({
   match: initialMatch,
+  mode = 'demo',
   onClose,
   onOpenEvent,
   favoritePlayers,
@@ -288,7 +290,9 @@ export function MatchDrawer({
           )}
 
           <div className="drawer-attribution">
-            Near-live frame score feed · Data provided by snooker.org
+            {mode === 'demo'
+              ? 'Sample fixture frame feed (Demo Mode) · Attribution: snooker.org'
+              : 'Near-live frame score feed · Data provided by snooker.org'}
           </div>
         </div>
       </aside>
