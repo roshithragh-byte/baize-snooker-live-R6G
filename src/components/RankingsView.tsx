@@ -111,45 +111,47 @@ export function RankingsView({
           <table className="rankings-table">
             <thead>
               <tr>
-                <th>Pos</th>
+                <th className="rank-col-pos">Pos</th>
                 <th className="hide-sm">Move</th>
                 <th>Player</th>
-                <th className="right">{rankingType === 'QTRankings' ? 'Points' : 'Earnings'}</th>
-                <th className="right" style={{ width: 52 }}>Follow</th>
+                <th className="right rank-col-earnings">{rankingType === 'QTRankings' ? 'Points' : 'Earnings'}</th>
+                <th className="right rank-col-follow">Follow</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((row) => {
                 const isFav = favoritePlayers.includes(row.player.id)
+                const deltaNode =
+                  typeof row.delta === 'number' ? (
+                    row.delta > 0 ? (
+                      <span className="rank-delta up" title={`Up from #${row.previousPosition}`}>
+                        <ArrowUp size={11} /> {row.delta}
+                      </span>
+                    ) : row.delta < 0 ? (
+                      <span className="rank-delta down" title={`Down from #${row.previousPosition}`}>
+                        <ArrowDown size={11} /> {Math.abs(row.delta)}
+                      </span>
+                    ) : (
+                      <span className="rank-delta flat" aria-label="No rank change">
+                        <Minus size={11} />
+                      </span>
+                    )
+                  ) : (
+                    <span className="rank-delta flat" aria-label="No previous rank">–</span>
+                  )
+
                 return (
                   <tr key={`${row.type}-${row.position}-${row.player.id}`}>
                     <td className={`rank-pos ${row.position <= 3 ? 'top' : ''}`}>
-                      {row.position}
+                      <div className="rank-pos-num">{row.position}</div>
+                      <div className="rank-delta-inline">{deltaNode}</div>
                     </td>
-                    <td className="hide-sm">
-                      {typeof row.delta === 'number' ? (
-                        row.delta > 0 ? (
-                          <span className="rank-delta up" title={`Up from #${row.previousPosition}`}>
-                            <ArrowUp size={12} /> {row.delta}
-                          </span>
-                        ) : row.delta < 0 ? (
-                          <span className="rank-delta down" title={`Down from #${row.previousPosition}`}>
-                            <ArrowDown size={12} /> {Math.abs(row.delta)}
-                          </span>
-                        ) : (
-                          <span className="rank-delta flat">
-                            <Minus size={12} />
-                          </span>
-                        )
-                      ) : (
-                        <span className="rank-delta flat">–</span>
-                      )}
-                    </td>
+                    <td className="hide-sm">{deltaNode}</td>
                     <td>
                       <div className="rank-player-cell">
-                        <span aria-hidden="true">{getCountryFlag(row.player.nationality)}</span>
-                        <div>
-                          <div>{row.player.name}</div>
+                        <span className="rank-flag" aria-hidden="true">{getCountryFlag(row.player.nationality)}</span>
+                        <div className="rank-player-meta">
+                          <div className="rank-player-name">{row.player.name}</div>
                           {row.player.nationality && (
                             <div className="rank-nat">{row.player.nationality}</div>
                           )}

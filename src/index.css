@@ -1281,6 +1281,14 @@ a:hover {
   vertical-align: middle;
 }
 
+.rank-col-follow {
+  width: 52px;
+}
+
+.rank-delta-inline {
+  display: none;
+}
+
 .rank-pos {
   font-weight: 700;
   color: var(--text-primary);
@@ -1318,8 +1326,21 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 10px;
+  min-width: 0;
   font-weight: 600;
   color: var(--text-primary);
+}
+
+.rank-flag {
+  flex-shrink: 0;
+}
+
+.rank-player-meta {
+  min-width: 0;
+}
+
+.rank-player-name {
+  overflow-wrap: anywhere;
 }
 
 .rank-nat {
@@ -1332,6 +1353,7 @@ a:hover {
   font-weight: 700;
   color: var(--text-primary);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* Empty & Skeleton States */
@@ -1494,13 +1516,63 @@ a:hover {
     font-size: 30px;
   }
 
+  .rankings-table {
+    table-layout: fixed;
+  }
+
   .rankings-table .hide-sm {
     display: none;
   }
 
+  .rankings-table .rank-delta-inline {
+    display: block;
+    margin-top: 2px;
+  }
+
+  .rankings-table .rank-delta {
+    min-width: 0;
+    font-size: 10.5px;
+  }
+
+  .rankings-table .rank-col-pos,
+  .rankings-table .rank-pos {
+    width: 44px;
+  }
+
+  .rankings-table .rank-col-earnings {
+    width: 84px;
+  }
+
+  .rankings-table .rank-col-follow {
+    width: 50px;
+  }
+
+  .rankings-table thead th {
+    font-size: 10px;
+    letter-spacing: 0.03em;
+  }
+
   .rankings-table tbody td,
   .rankings-table thead th {
-    padding: 11px 12px;
+    padding: 10px 6px;
+  }
+
+  .rankings-table tbody td:first-child,
+  .rankings-table thead th:first-child {
+    padding-left: 10px;
+  }
+
+  .rankings-table tbody td:last-child,
+  .rankings-table thead th:last-child {
+    padding-right: 8px;
+  }
+
+  .rankings-table .rank-player-cell {
+    gap: 7px;
+  }
+
+  .rankings-table .rank-money {
+    font-size: 12.5px;
   }
 }
 
