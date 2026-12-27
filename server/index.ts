@@ -16,11 +16,24 @@ function parseTour(val: unknown): TourCode {
   return 'main'
 }
 
-export function createApp(snooker = new SnookerService()): express.Express {
+export function createApp(
+  snooker = new SnookerService(),
+  options: { serveStatic?: boolean } = {},
+): express.Express {
   const app = express()
+  const serveStatic = options.serveStatic ?? process.env.VERCEL !== '1'
 
   app.use(cors())
   app.use(express.json())
+
+  app.get('/api/health', (_req, res) => {
+    res.json({
+      ok: true,
+      mode: snooker.getMode(),
+      demo: !snooker.isLiveMode(),
+      serverTime: new Date().toISOString(),
+    })
+  })
 
   app.get('/api/status', async (_req, res) => {
     try {
@@ -136,9 +149,9 @@ app.get('/api/players/search', async (req, res) => {
   }
 })
 
-  // Serve built frontend in production
+  // Serve built frontend in production (local Express server; Vercel CDN serves dist/)
   const distDir = path.resolve(__dirname, '../dist')
-  if (fs.existsSync(distDir)) {
+  if (serveStatic && fs.existsSync(distDir)) {
     app.use(express.static(distDir))
     app.get('/{*splat}', (_req, res) => {
       res.sendFile(path.join(distDir, 'index.html'))
