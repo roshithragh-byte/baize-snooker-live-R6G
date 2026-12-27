@@ -542,6 +542,7 @@ a:hover {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  min-width: 0;
   padding: 15px 16px 14px;
   border-radius: var(--radius-md);
   background: linear-gradient(180deg, rgba(17, 28, 24, 0.96) 0%, rgba(13, 22, 18, 0.96) 100%);
@@ -580,26 +581,30 @@ a:hover {
 
 .match-card-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
 }
 
 .match-round-meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px 8px;
   font-size: 12px;
   color: var(--text-muted);
   min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  flex: 1 1 0%;
 }
 
 .match-round-name {
   font-weight: 600;
   color: var(--text-secondary);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .status-badge {
@@ -757,6 +762,12 @@ a:hover {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.foot-highlights > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .century-tag {
@@ -1472,7 +1483,7 @@ a:hover {
   .match-grid,
   .event-grid,
   .skeleton-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .page-title {
