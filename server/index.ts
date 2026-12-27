@@ -8,12 +8,6 @@ import { SnookerService } from './snookerClient.js'
 import type { TourCode } from './types.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
-const app = express()
-const port = Number(process.env.PORT || 3001)
-const snooker = new SnookerService()
-
-app.use(cors())
-app.use(express.json())
 
 function parseTour(val: unknown): TourCode {
   if (val === 'q' || val === 'women' || val === 'seniors' || val === 'main') {
@@ -22,61 +16,59 @@ function parseTour(val: unknown): TourCode {
   return 'main'
 }
 
-app.get('/api/status', async (_req, res) => {
-  try {
-    const status = await snooker.getStatus()
-    res.json(status)
-  } catch (err) {
-    res.status(500).json({ error: err instanceof Error ? err.message : 'Status check failed' })
-  }
-})
+export function createApp(snooker = new SnookerService()): express.Express {
+  const app = express()
 
-app.post('/api/demo/tick', (_req, res) => {
-  if (snooker.isLiveMode()) {
-    res.status(400).json({ error: 'Demo tick is only available in Demo Mode' })
-    return
-  }
-  res.json(snooker.simulateDemoUpdate())
-})
+  app.use(cors())
+  app.use(express.json())
 
-app.post('/api/cache/clear', (_req, res) => {
-  snooker.clearCache()
-  res.json({ ok: true })
-})
+  app.get('/api/status', async (_req, res) => {
+    try {
+      const status = await snooker.getStatus()
+      res.json(status)
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : 'Status check failed' })
+    }
+  })
 
-app.get('/api/live', async (req, res) => {
-  try {
-    const tour = parseTour(req.query.tour)
-    const force = req.query.force === '1'
-    const payload = await snooker.getLiveWindow(tour, force)
-    res.json(payload)
-  } catch (err) {
-    res.status(502).json({ error: err instanceof Error ? err.message : 'Failed to load live scores' })
-  }
-})
+  app.post('/api/demo/tick', (_req, res) => {
+    if (snooker.isLiveMode()) {
+      res.status(400).json({ error: 'Demo tick is only available in Demo Mode' })
+      return
+    }
+    res.json(snooker.simulateDemoUpdate())
+  })
 
-app.get('/api/upcoming', async (req, res) => {
-  try {
-    const tour = parseTour(req.query.tour)
-    const force = req.query.force === '1'
-    const payload = await snooker.getUpcoming(tour, force)
-    res.json(payload)
-  } catch (err) {
-    res.status(502).json({ error: err instanceof Error ? err.message : 'Failed to load upcoming matches' })
-  }
-})
+  app.get('/api/live', async (req, res) => {
+    try {
+      const tour = parseTour(req.query.tour)
+      const payload = await snooker.getLiveWindow(tour)
+      res.json(payload)
+    } catch (err) {
+      res.status(502).json({ error: err instanceof Error ? err.message : 'Failed to load live scores' })
+    }
+  })
 
-app.get('/api/results', async (req, res) => {
-  try {
-    const tour = parseTour(req.query.tour)
-    const days = req.query.days !== undefined ? Number(req.query.days) : 2
-    const force = req.query.force === '1'
-    const payload = await snooker.getRecentResults(tour, days, force)
-    res.json(payload)
-  } catch (err) {
-    res.status(502).json({ error: err instanceof Error ? err.message : 'Failed to load results' })
-  }
-})
+  app.get('/api/upcoming', async (req, res) => {
+    try {
+      const tour = parseTour(req.query.tour)
+      const payload = await snooker.getUpcoming(tour)
+      res.json(payload)
+    } catch (err) {
+      res.status(502).json({ error: err instanceof Error ? err.message : 'Failed to load upcoming matches' })
+    }
+  })
+
+  app.get('/api/results', async (req, res) => {
+    try {
+      const tour = parseTour(req.query.tour)
+      const days = req.query.days !== undefined ? Number(req.query.days) : 2
+      const payload = await snooker.getRecentResults(tour, days)
+      res.json(payload)
+    } catch (err) {
+      res.status(502).json({ error: err instanceof Error ? err.message : 'Failed to load results' })
+    }
+  })
 
 app.get('/api/match', async (req, res) => {
   try {
@@ -144,18 +136,27 @@ app.get('/api/players/search', async (req, res) => {
   }
 })
 
-// Serve built frontend in production
-const distDir = path.resolve(__dirname, '../dist')
-if (fs.existsSync(distDir)) {
-  app.use(express.static(distDir))
-  app.get('/{*splat}', (_req, res) => {
-    res.sendFile(path.join(distDir, 'index.html'))
-  })
+  // Serve built frontend in production
+  const distDir = path.resolve(__dirname, '../dist')
+  if (fs.existsSync(distDir)) {
+    app.use(express.static(distDir))
+    app.get('/{*splat}', (_req, res) => {
+      res.sendFile(path.join(distDir, 'index.html'))
+    })
+  }
+
+  return app
 }
 
-app.listen(port, () => {
-  const modeLabel = snooker.isLiveMode()
-    ? 'LIVE (api.snooker.org with X-Requested-By)'
-    : 'DEMO (mock fixtures — set SNOOKER_API_HEADER in .env for live data)'
-  console.log(`[Baize Server] Listening on http://localhost:${port} · Mode: ${modeLabel}`)
-})
+const isMain = Boolean(process.argv[1]) && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+if (isMain) {
+  const port = Number(process.env.PORT || 3001)
+  const snooker = new SnookerService()
+  const app = createApp(snooker)
+  app.listen(port, () => {
+    const modeLabel = snooker.isLiveMode()
+      ? 'LIVE (api.snooker.org with X-Requested-By)'
+      : 'DEMO (mock fixtures — set SNOOKER_API_HEADER in .env for live data)'
+    console.log(`[Baize Server] Listening on http://localhost:${port} · Mode: ${modeLabel}`)
+  })
+}

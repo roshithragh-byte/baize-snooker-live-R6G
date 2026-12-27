@@ -587,7 +587,7 @@ export class SnookerService {
     const res = await this.fetchUpstream<RawMatch[]>(
       `e=${eventId}&r=${round}&n=${matchNumber}`,
       TTL.LIVE,
-      true
+      false
     )
     const raw = Array.isArray(res.data) ? res.data[0] : undefined
     if (!raw) {
