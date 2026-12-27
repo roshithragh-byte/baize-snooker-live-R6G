@@ -27,6 +27,7 @@
 | [14-t07-vercel-demo-deployment-evidence.md](14-t07-vercel-demo-deployment-evidence.md) | T07 Baize Demo Mode Vercel deployment evidence pinned to `6e0d3e3` |
 | [15-t08-vercel-web-analytics-evidence.md](15-t08-vercel-web-analytics-evidence.md) | T08 Vercel Web Analytics integration & deployment evidence pinned to `36e61e1` |
 | [16-t09-stitch-ui-modernization-evidence.md](16-t09-stitch-ui-modernization-evidence.md) | T09 Stitch UI Modernization evidence & before/after renders pinned to `c98dc08` |
+| [17-r6g-production-vercel-deployment-evidence.md](17-r6g-production-vercel-deployment-evidence.md) | Approved production Vercel deployment (`baize-snooker-live-r6g`) from fork `roshithragh-byte/baize-snooker-live-R6G` pinned to `c98dc08` |
 
 ## Raw Evidence
 
